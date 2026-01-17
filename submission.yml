@@ -1,0 +1,24 @@
+
+# Submission Configuration
+setup:
+  - npm install
+  - cd backend && npm install
+  - cd ../dashboard && npm install
+  - cd ../checkout-widget && npm install
+  - cd ..
+  - cp backend/.env.example backend/.env || echo "No .env.example, skipping"
+
+start:
+  - docker-compose up -d --build
+
+test:
+  - cd backend && node test/test_refund.js
+
+verify:
+  - curl -f http://localhost:8000/health
+  - curl -f http://localhost:8000/api/v1/test/jobs/status
+  - docker ps | grep gateway_worker
+  - docker ps | grep redis_gateway
+
+shutdown:
+  - docker-compose down -v
